@@ -256,12 +256,222 @@ def detect_fake_upi(file) -> dict:
     }
 
 def chat_with_assistant(query: str) -> str:
-    lower_query = query.lower()
-    if 'password' in lower_query:
-        return "Never share your password with anyone. Use a password manager to generate strong, unique passwords for every site."
-    elif 'upi' in lower_query or 'payment' in lower_query or 'money' in lower_query:
-        return "Always check your own bank app to confirm you received a payment. Do not trust screenshots from the sender, as they can be easily faked using spoof apps."
-    elif 'link' in lower_query or 'click' in lower_query:
-        return "Hover over links to see the actual URL before clicking. If you receive an unexpected link, type the official website address into your browser manually instead of clicking."
-    else:
-        return f"That's a great question about '{query}'. As an AI cybersecurity assistant, I recommend always staying vigilant. Keep your software updated, use 2FA wherever possible, and verify the true identity of anyone asking for personal info."
+    lower_query = query.lower().strip()
+
+    # --- Casual / Conversational Messages ---
+    # Detect greetings, acknowledgements, farewells, and filler words
+    # that are clearly NOT cybersecurity questions.
+    casual_greetings = ['hi', 'hello', 'hey', 'hola', 'howdy', 'sup', 'yo']
+    casual_farewells = ['bye', 'goodbye', 'see you', 'take care', 'later', 'good night', 'gn']
+    casual_thanks = ['thank', 'thanks', 'thx', 'ty', 'thank you', 'appreciate']
+    casual_acks = ['ok', 'okay', 'k', 'alright', 'got it', 'understood', 'sure', 'fine',
+                   'cool', 'nice', 'great', 'awesome', 'good', 'perfect', 'noted', 'right',
+                   'yep', 'yup', 'yes', 'no', 'nope', 'nah', 'hmm', 'hm', 'ah', 'oh',
+                   'i see', 'makes sense', 'interesting', 'wow', 'lol', 'haha', 'bruh']
+    casual_about = ["how are you", "what's up", "what are you", "who are you",
+                    "who made you", "what can you do", "your name", "what is your name",
+                    "are you a bot", "are you ai", "are you real"]
+
+    # Check for exact or near-exact casual matches
+    if lower_query in casual_acks or lower_query.rstrip('.!') in casual_acks:
+        return "👍 Alright! If you have any questions about online safety or cybersecurity, feel free to ask anytime."
+
+    for greet in casual_greetings:
+        if lower_query == greet or lower_query.startswith(greet + ' ') or lower_query.startswith(greet + '!'):
+            return "Hello! 👋 I'm FraudWatch AI, your cybersecurity assistant. Ask me anything about staying safe online — phishing, scams, passwords, privacy, or any digital threat."
+
+    for farewell in casual_farewells:
+        if farewell in lower_query:
+            return "Goodbye! Stay safe online. Remember: never share OTPs, use strong passwords, and think before you click. 🛡️"
+
+    for thank in casual_thanks:
+        if thank in lower_query:
+            return "You're welcome! 😊 Stay vigilant and don't hesitate to ask if you ever encounter something suspicious online."
+
+    for about in casual_about:
+        if about in lower_query:
+            return ("I'm FraudWatch AI — a cybersecurity assistant built to help you identify scams, phishing attempts, "
+                    "and online fraud. I can answer questions about password safety, UPI fraud, phishing emails, "
+                    "suspicious links, social engineering, and much more. Just ask away!")
+
+    # --- Cybersecurity Knowledge Base ---
+    knowledge = [
+        {
+            'keywords': ['password', 'passwd', 'passphrase', 'credential'],
+            'response': ("🔐 **Password Safety Tips:**\n"
+                         "• Never share your password with anyone — no legitimate service will ask for it.\n"
+                         "• Use a password manager (like Bitwarden or 1Password) to generate and store strong, unique passwords.\n"
+                         "• Enable Two-Factor Authentication (2FA) on all critical accounts.\n"
+                         "• Avoid using personal info (birthdates, pet names) in passwords.\n"
+                         "• A strong password is 12+ characters with a mix of upper/lowercase, numbers, and symbols.")
+        },
+        {
+            'keywords': ['upi', 'payment', 'gpay', 'phonepe', 'paytm', 'google pay', 'bhim'],
+            'response': ("💳 **UPI & Payment Safety:**\n"
+                         "• Always verify transactions in YOUR OWN banking app — never trust screenshots.\n"
+                         "• Scammers use fake payment apps that generate convincing but bogus confirmation screens.\n"
+                         "• Never share your UPI PIN with anyone. No bank or app will ever ask for it.\n"
+                         "• Be wary of 'collect requests' from unknown UPI IDs.\n"
+                         "• If someone sends you money 'by mistake' and asks for a refund, verify with your bank first.")
+        },
+        {
+            'keywords': ['link', 'click', 'url', 'website', 'domain', 'redirect'],
+            'response': ("🔗 **Link & URL Safety:**\n"
+                         "• Hover over links to preview the actual URL before clicking.\n"
+                         "• Watch for misspelled domains (e.g., 'amaz0n.com', 'paypa1.com').\n"
+                         "• Shortened URLs (bit.ly, tinyurl) can hide malicious destinations — use a URL expander to check.\n"
+                         "• If you receive an unexpected link, type the official website address into your browser manually.\n"
+                         "• Look for HTTPS, but remember that HTTPS alone doesn't guarantee a site is safe.")
+        },
+        {
+            'keywords': ['phishing', 'phish', 'fake email', 'spoofed', 'impersonat'],
+            'response': ("🎣 **Phishing Awareness:**\n"
+                         "• Phishing emails often create urgency ('Your account will be suspended!').\n"
+                         "• Check the sender's FULL email address — not just the display name.\n"
+                         "• Never download attachments from unknown senders.\n"
+                         "• Legitimate companies won't ask for sensitive info via email.\n"
+                         "• Report suspected phishing to your email provider and the impersonated company.")
+        },
+        {
+            'keywords': ['scam', 'fraud', 'con', 'cheat', 'trick', 'fake'],
+            'response': ("🚨 **General Scam Awareness:**\n"
+                         "• If an offer sounds too good to be true, it almost certainly is.\n"
+                         "• Scammers prey on emotions — urgency, fear, greed, and sympathy.\n"
+                         "• Never send money to someone you've only met online.\n"
+                         "• Verify identities through official channels, not through links or numbers provided in the message.\n"
+                         "• Report scams to cybercrime.gov.in or your local cyber cell.")
+        },
+        {
+            'keywords': ['otp', 'one time', 'verification code', 'verify'],
+            'response': ("🔢 **OTP Safety:**\n"
+                         "• NEVER share your OTP with anyone — not even someone claiming to be from your bank.\n"
+                         "• OTPs are meant for YOUR eyes only. Sharing them gives attackers full account access.\n"
+                         "• If you receive an OTP you didn't request, someone may be trying to access your account — change your password immediately.\n"
+                         "• Banks and services will NEVER call and ask for your OTP.")
+        },
+        {
+            'keywords': ['vpn', 'proxy', 'tor', 'anonymity', 'anonymous', 'privacy', 'private'],
+            'response': ("🛡️ **Privacy & VPN:**\n"
+                         "• A VPN encrypts your internet traffic, protecting you on public Wi-Fi.\n"
+                         "• Choose reputable VPN providers — free VPNs often sell your data.\n"
+                         "• VPNs don't make you completely anonymous; they're one layer of protection.\n"
+                         "• Review app permissions regularly and revoke unnecessary access.\n"
+                         "• Use private/incognito browsing for sensitive searches.")
+        },
+        {
+            'keywords': ['malware', 'virus', 'ransomware', 'trojan', 'worm', 'spyware', 'adware', 'keylogger'],
+            'response': ("🦠 **Malware Protection:**\n"
+                         "• Keep your operating system and all software updated to patch vulnerabilities.\n"
+                         "• Don't download software or APKs from unofficial sources.\n"
+                         "• Use a reputable antivirus and keep it updated.\n"
+                         "• Be cautious of email attachments (especially .exe, .zip, .docm files).\n"
+                         "• Ransomware tip: maintain regular offline backups of important data.")
+        },
+        {
+            'keywords': ['social engineering', 'impersonat', 'pretexting', 'baiting', 'tailgating', 'manipulat'],
+            'response': ("🎭 **Social Engineering:**\n"
+                         "• Attackers manipulate human psychology rather than exploiting technical flaws.\n"
+                         "• Be skeptical of unsolicited calls claiming to be tech support, bank officials, or government agencies.\n"
+                         "• Verify identities independently — call the official number from the company's website.\n"
+                         "• Don't let urgency pressure you into making hasty decisions.\n"
+                         "• Even friends'/family's accounts can be compromised — verify unusual requests.")
+        },
+        {
+            'keywords': ['2fa', 'two factor', 'mfa', 'multi factor', 'authenticator', 'totp'],
+            'response': ("🔑 **Two-Factor Authentication (2FA):**\n"
+                         "• Always enable 2FA on important accounts (email, banking, social media).\n"
+                         "• Authenticator apps (Google Authenticator, Authy) are more secure than SMS-based 2FA.\n"
+                         "• Save your backup/recovery codes in a secure offline location.\n"
+                         "• Hardware keys (YubiKey) provide the strongest protection against phishing.")
+        },
+        {
+            'keywords': ['wifi', 'wi-fi', 'public network', 'hotspot', 'network', 'router'],
+            'response': ("📶 **Wi-Fi Safety:**\n"
+                         "• Avoid accessing banking or sensitive accounts on public Wi-Fi.\n"
+                         "• Use a VPN when connected to public networks.\n"
+                         "• Change the default password on your home router.\n"
+                         "• Use WPA3 (or at least WPA2) encryption for your home Wi-Fi.\n"
+                         "• Disable auto-connect to open networks on your devices.")
+        },
+        {
+            'keywords': ['qr', 'qr code', 'scan'],
+            'response': ("📱 **QR Code Safety:**\n"
+                         "• Never scan QR codes from untrusted sources — they can redirect to phishing sites.\n"
+                         "• Scammers paste malicious QR codes over legitimate ones in public places.\n"
+                         "• Use your phone's built-in scanner which previews URLs before opening.\n"
+                         "• Never enter personal info or make payments through QR-redirected pages without verifying the domain.")
+        },
+        {
+            'keywords': ['whatsapp', 'telegram', 'messenger', 'signal', 'chat app', 'message'],
+            'response': ("💬 **Messaging App Safety:**\n"
+                         "• Be cautious of forwarded messages — they often contain misinformation or scam links.\n"
+                         "• Don't join unknown groups or click invite links from strangers.\n"
+                         "• Enable 2FA within your messaging apps (WhatsApp: Settings > Account > Two-step verification).\n"
+                         "• Scammers may impersonate friends/family using stolen profile pictures.\n"
+                         "• Report and block suspicious contacts immediately.")
+        },
+        {
+            'keywords': ['identity theft', 'stolen identity', 'aadhar', 'aadhaar', 'pan card', 'kyc', 'document'],
+            'response': ("🪪 **Identity Protection:**\n"
+                         "• Never share Aadhaar, PAN, or other ID documents via messaging apps or email.\n"
+                         "• Mask your Aadhaar number when sharing (use mAadhaar app for virtual IDs).\n"
+                         "• Shred physical documents before disposing of them.\n"
+                         "• Regularly check your credit reports for unauthorized accounts.\n"
+                         "• Be wary of fake KYC update calls/messages from 'banks'.")
+        },
+        {
+            'keywords': ['social media', 'instagram', 'facebook', 'twitter', 'linkedin', 'account hack', 'hacked'],
+            'response': ("📲 **Social Media Security:**\n"
+                         "• Use strong, unique passwords for each social media account.\n"
+                         "• Enable 2FA and review login activity regularly.\n"
+                         "• Be cautious of DMs from strangers, especially with links or 'investment opportunities'.\n"
+                         "• Limit the personal information you share publicly (location, birthdate, workplace).\n"
+                         "• If your account is hacked, use the platform's recovery process immediately and alert your contacts.")
+        },
+        {
+            'keywords': ['money', 'invest', 'crypto', 'bitcoin', 'stock', 'trading', 'forex', 'mlm', 'ponzi', 'scheme'],
+            'response': ("💰 **Investment & Financial Scam Awareness:**\n"
+                         "• 'Guaranteed high returns with zero risk' is ALWAYS a scam.\n"
+                         "• Research any investment platform on SEBI's website before investing.\n"
+                         "• Crypto scams often promise airdrops or doubling your coins — these are fraudulent.\n"
+                         "• Never invest based on tips from unknown social media contacts.\n"
+                         "• Ponzi/MLM schemes rely on recruiting others — if recruitment is the main revenue source, it's a scam.")
+        },
+        {
+            'keywords': ['report', 'complain', 'helpline', 'cyber cell', 'cyber crime', 'cybercrime', 'police'],
+            'response': ("📞 **How to Report Cyber Crime (India):**\n"
+                         "• National Cyber Crime Helpline: 1930\n"
+                         "• Online Portal: https://cybercrime.gov.in\n"
+                         "• You can also file an FIR at your nearest police station.\n"
+                         "• Preserve evidence: screenshots, transaction IDs, chat logs, email headers.\n"
+                         "• Report phishing URLs to Google Safe Browsing and your bank's fraud team.")
+        },
+    ]
+
+    # Find the best matching topic
+    best_match = None
+    best_score = 0
+    for entry in knowledge:
+        score = sum(1 for kw in entry['keywords'] if kw in lower_query)
+        if score > best_score:
+            best_score = score
+            best_match = entry
+
+    if best_match and best_score > 0:
+        return best_match['response']
+
+    # --- Fallback: Check if query is very short / meaningless ---
+    if len(lower_query) < 4 or not any(c.isalpha() for c in lower_query):
+        return "👍 I'm here whenever you need help! Feel free to ask me about phishing, scams, password safety, UPI fraud, or any cybersecurity topic."
+
+    # --- Intelligent Fallback ---
+    return (
+        f"That's an interesting question! While I don't have a specific answer for '{query}', "
+        "here are some general cybersecurity best practices:\n\n"
+        "🔒 Keep all your software and apps updated.\n"
+        "🔑 Use Two-Factor Authentication (2FA) wherever available.\n"
+        "🚫 Never share OTPs, passwords, or personal documents with strangers.\n"
+        "🔗 Always verify links before clicking — hover to preview the URL.\n"
+        "📞 Report suspicious activity to the Cyber Crime Helpline: 1930\n\n"
+        "You can ask me specifically about passwords, phishing, UPI fraud, VPNs, malware, social engineering, and more!"
+    )
