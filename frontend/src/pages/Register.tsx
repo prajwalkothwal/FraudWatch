@@ -41,7 +41,7 @@ export default function Register() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md p-8 rounded-2xl border border-border/50 bg-card/60 backdrop-blur-2xl shadow-2xl relative z-10 mx-4"
+        className="w-full max-w-md p-8 glass-card border-white/10 shadow-[0_4px_40px_rgba(0,0,0,0.5)] relative z-10 mx-4"
       >
         <div className="flex flex-col items-center mb-8">
           <div className="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">

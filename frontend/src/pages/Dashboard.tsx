@@ -36,7 +36,7 @@ export default function Dashboard() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="rounded-xl border border-border bg-card p-6 shadow-sm">
+            <div key={i} className="glass-card p-6">
               <div className="h-12 w-12 rounded-full bg-muted animate-pulse mb-4" />
               <div className="h-4 w-24 bg-muted animate-pulse mb-2 rounded" />
               <div className="h-6 w-16 bg-muted animate-pulse rounded" />
@@ -60,21 +60,21 @@ export default function Dashboard() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <motion.div initial={{opacity: 0, y:20}} animate={{opacity: 1, y: 0}} className="rounded-xl border border-border bg-card p-6 shadow-sm flex items-center justify-between">
+        <motion.div initial={{opacity: 0, y:20}} animate={{opacity: 1, y: 0}} className="glass-card p-6 flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-muted-foreground">Total Scans</p>
             <h3 className="text-3xl font-bold mt-1">{data?.total_scans || 0}</h3>
           </div>
           <Activity className="h-10 w-10 text-blue-500 opacity-20" />
         </motion.div>
-        <motion.div initial={{opacity: 0, y:20}} animate={{opacity: 1, y: 0}} transition={{delay: 0.1}} className="rounded-xl border border-border bg-card p-6 shadow-sm flex items-center justify-between">
+        <motion.div initial={{opacity: 0, y:20}} animate={{opacity: 1, y: 0}} transition={{delay: 0.1}} className="glass-card p-6 flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-muted-foreground">Safe Activity</p>
             <h3 className="text-3xl font-bold mt-1 text-emerald-500">{data?.safe_scans || 0}</h3>
           </div>
           <Shield className="h-10 w-10 text-emerald-500 opacity-20" />
         </motion.div>
-        <motion.div initial={{opacity: 0, y:20}} animate={{opacity: 1, y: 0}} transition={{delay: 0.2}} className="rounded-xl border border-border bg-card p-6 shadow-sm flex items-center justify-between">
+        <motion.div initial={{opacity: 0, y:20}} animate={{opacity: 1, y: 0}} transition={{delay: 0.2}} className="glass-card p-6 flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-muted-foreground">Threats Detected</p>
             <h3 className="text-3xl font-bold mt-1 text-red-500">{data?.risky_scans || 0}</h3>
@@ -84,14 +84,14 @@ export default function Dashboard() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+        <div className="glass-card p-6">
           <h3 className="text-xl font-bold mb-6">Scan Safety Overview</h3>
           <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
                 <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
                 <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                <Tooltip cursor={{fill: 'transparent'}} contentStyle={{backgroundColor: '#1f2937', border: 'none', borderRadius: '8px', color: '#fff'}} />
+                <Tooltip cursor={{fill: 'transparent'}} contentStyle={{backgroundColor: 'rgba(20,25,45,0.7)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff'}} />
                 <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                   {chartData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.color} />
@@ -102,7 +102,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-6 shadow-sm flex flex-col h-full">
+        <div className="glass-card p-6 flex flex-col h-full">
           <h3 className="text-xl font-bold mb-6 flex items-center">
             <Clock className="mr-2 h-5 w-5 text-blue-500" /> Recent Scans
           </h3>

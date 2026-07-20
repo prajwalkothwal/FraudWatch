@@ -38,7 +38,7 @@ export default function WhatsappScam() {
         <p className="text-muted-foreground mt-2">Paste suspicious forwarded WhatsApp messages below to detect deep fakes and scams.</p>
       </div>
 
-      <div className="bg-card border border-border rounded-xl p-6 shadow-sm relative overflow-hidden">
+      <div className="glass-card p-6 relative">
         {/* Glow effect with WhatsApp color styling */}
         <div className="absolute top-[-50%] right-[-10%] w-64 h-64 bg-green-500/10 rounded-full blur-[80px]" />
         

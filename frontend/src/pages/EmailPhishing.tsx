@@ -40,7 +40,7 @@ export default function EmailPhishing() {
         <p className="text-muted-foreground mt-2">Analyze emails for malicious brand impersonation, urgent requests, and phishing threats.</p>
       </div>
 
-      <div className="bg-card border border-border rounded-xl p-6 shadow-sm relative overflow-hidden">
+      <div className="glass-card p-6 relative">
         <div className="absolute top-[-50%] right-[-10%] w-64 h-64 bg-blue-500/10 rounded-full blur-[80px]" />
         
         <div className="space-y-4 relative z-10">

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import { Bot, Send, User, ShieldAlert, Loader2 } from 'lucide-react';
+import { Bot, Send, User, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function CyberAssistant() {
@@ -49,7 +49,7 @@ export default function CyberAssistant() {
         <p className="text-muted-foreground mt-2 mb-6">Ask questions about cybersecurity, recent scams, or get advice on suspicious activities.</p>
       </div>
 
-      <div className="flex-1 bg-card border border-border rounded-xl shadow-sm overflow-hidden flex flex-col relative">
+      <div className="flex-1 glass-card border-none overflow-hidden flex flex-col relative">
         <div className="absolute top-[-20%] right-[-10%] w-96 h-96 bg-primary/5 rounded-full blur-[100px]" />
         
         <div className="flex-1 overflow-y-auto p-6 space-y-6 relative z-10 w-full scrollbar-thin scrollbar-thumb-border">

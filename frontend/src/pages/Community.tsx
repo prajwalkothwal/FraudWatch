@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import { Users, AlertTriangle, ShieldCheck, Clock, Flag, Search, PlusCircle, ArrowRight } from 'lucide-react';
+import { Users, AlertTriangle, ShieldCheck, Clock, Flag, PlusCircle, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Community() {
@@ -69,7 +69,7 @@ export default function Community() {
             <motion.div 
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.05 }}
               key={report.id} 
-              className="bg-card border border-border rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group"
+              className="glass-card p-5 relative group border-white/5"
             >
               <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 rounded-bl-full -z-10 group-hover:bg-blue-500/10 transition-colors" />
               <div className="flex justify-between items-start mb-4">
@@ -96,7 +96,7 @@ export default function Community() {
             </motion.div>
           ))}
           {reports.length === 0 && (
-             <div className="col-span-full py-20 text-center text-muted-foreground bg-card border border-border rounded-xl border-dashed">
+             <div className="col-span-full py-20 text-center text-muted-foreground glass-card rounded-xl border-dashed border-white/20 border-2">
                 <Flag className="h-10 w-10 mx-auto mb-3 opacity-50" />
                 <p>No community reports found. Be the first to report a threat.</p>
              </div>
@@ -106,7 +106,7 @@ export default function Community() {
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm">
-          <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-card border border-border rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+          <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glass-card shadow-[0_8px_32px_rgba(0,0,0,0.5)] w-full max-w-md overflow-hidden">
             <div className="p-6 border-b border-border">
               <h3 className="text-xl font-bold flex items-center"><AlertTriangle className="mr-2 text-red-500" /> Report Threat</h3>
             </div>
