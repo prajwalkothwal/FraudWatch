@@ -38,7 +38,7 @@ export default function WebsitePhishing() {
         <p className="text-muted-foreground mt-2">Enter a URL to detect malicious redirections, poor reputation, or phishing domains.</p>
       </div>
 
-      <div className="bg-card border border-border rounded-xl p-6 shadow-sm relative overflow-hidden">
+      <div className="glass-card p-6 relative">
         <div className="absolute top-[-50%] right-[-10%] w-64 h-64 bg-teal-500/10 rounded-full blur-[80px]" />
         
         <div className="space-y-4 relative z-10">

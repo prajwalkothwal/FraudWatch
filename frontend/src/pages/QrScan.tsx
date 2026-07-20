@@ -57,7 +57,7 @@ export default function QrScan() {
         <p className="text-muted-foreground mt-2">Upload a QR code image to decode its payload and detect malicious URLs before visiting.</p>
       </div>
 
-      <div className="bg-card border border-border rounded-xl p-6 shadow-sm relative overflow-hidden">
+      <div className="glass-card p-6 relative">
         <div className="absolute top-[-50%] right-[-10%] w-64 h-64 bg-fuchsia-500/10 rounded-full blur-[80px]" />
         
         <div className="space-y-4 relative z-10 flex flex-col items-center">

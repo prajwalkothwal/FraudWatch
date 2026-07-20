@@ -28,7 +28,7 @@ export function Sidebar() {
   const location = useLocation();
 
   return (
-    <div className="flex h-full w-64 flex-col border-r border-border bg-card/50 backdrop-blur-xl">
+    <div className="flex h-full w-64 flex-col border-r border-white/5 bg-black/20 backdrop-blur-2xl shadow-[4px_0_24px_rgba(0,0,0,0.2)]">
       <div className="flex h-16 shrink-0 items-center px-6">
         <ShieldAlert className="h-8 w-8 text-primary" />
         <span className="ml-3 font-semibold text-xl tracking-tight text-foreground">FraudWatch</span>
